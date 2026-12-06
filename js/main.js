@@ -338,6 +338,42 @@
     });
   }
 
+  /* Upcoming sessions: hide any that finished since the site was last built */
+  document.querySelectorAll("[data-event-end]").forEach(function (el) {
+    if (new Date(el.getAttribute("data-event-end")) < new Date()) el.remove();
+  });
+  document.querySelectorAll("[data-events]").forEach(function (list) {
+    if (list.querySelector("[data-event-end]")) return;
+    var empty = document.querySelector("[data-events-empty]");
+    if (empty) empty.hidden = false;
+    var teaser = list.closest("[data-events-teaser]");
+    if (teaser) teaser.remove();
+  });
+
+  /* Add to calendar: download an .ics file that works with Google, Apple and Outlook calendars */
+  function icsText(value) {
+    return String(value || "").replace(/[\\,;]/g, "\\$&").replace(/\n/g, "\\n");
+  }
+  document.addEventListener("click", function (e) {
+    var btn = e.target.closest("[data-ics]");
+    if (!btn) return;
+    var d = btn.dataset;
+    var ics = [
+      "BEGIN:VCALENDAR", "VERSION:2.0", "PRODID:-//Svara and Stillness//Upcoming sessions//EN", "BEGIN:VEVENT",
+      "UID:" + d.start + "-" + d.title.replace(/\W+/g, "-").toLowerCase() + "@svaranstillness.com",
+      "DTSTAMP:" + new Date().toISOString().replace(/[-:]/g, "").replace(/\.\d{3}/, ""),
+      "DTSTART:" + d.start, "DTEND:" + d.end,
+      "SUMMARY:" + icsText(d.title), "LOCATION:" + icsText(d.location), "URL:" + d.url,
+      "END:VEVENT", "END:VCALENDAR"
+    ].join("\r\n");
+    var link = document.createElement("a");
+    link.href = URL.createObjectURL(new Blob([ics], { type: "text/calendar" }));
+    link.download = d.title.replace(/[^\w ]+/g, "").trim() + ".ics";
+    document.body.appendChild(link);
+    link.click();
+    link.remove();
+  });
+
   /* Footer year */
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();

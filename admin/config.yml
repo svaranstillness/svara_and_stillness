@@ -21,6 +21,44 @@ media_folder: images
 public_folder: /images
 
 collections:
+  - name: events
+    label: Upcoming sessions
+    label_singular: Session
+    description: "Group sessions and events shown on /upcoming. Sessions disappear from the site automatically once they've finished. Times are India time."
+    folder: content/events
+    create: true
+    delete: true
+    extension: json
+    format: json
+    slug: "{{fields.start}}-{{slug}}"
+    identifier_field: title
+    summary: "{{title}}  ·  {{start}}"
+    sortable_fields: [start, title]
+    editor:
+      preview: false
+    fields:
+      - { label: Title, name: title, widget: string }
+      - { label: Show on website, name: published, widget: boolean, default: true, hint: "Switch off to hide this session without deleting it." }
+      - { label: Date and start time, name: start, widget: datetime, format: "YYYY-MM-DDTHH:mm", date_format: "DD MMM YYYY", time_format: "h:mm A", picker_utc: false }
+      - { label: Length (minutes), name: durationMinutes, widget: number, value_type: int, min: 15, default: 75 }
+      - { label: Venue, name: venue, widget: string, hint: "e.g. Svara and Stillness studio" }
+      - { label: Address or area, name: address, widget: string, required: false, hint: "e.g. Koregaon Park, Pune" }
+      - { label: Google Maps link, name: mapLink, widget: string, required: false }
+      - { label: Price, name: price, widget: string, required: false, hint: "e.g. ₹1,200 per person. Leave blank to hide." }
+      - label: Availability
+        name: status
+        widget: select
+        default: open
+        options:
+          - { label: "Open for booking", value: open }
+          - { label: "Few spots left", value: few }
+          - { label: "Fully booked (shows waitlist button)", value: full }
+          - { label: "Cancelled", value: cancelled }
+      - { label: Photo, name: image, widget: image, required: false, hint: "Landscape photo, about 1200 × 900, under 300 KB." }
+      - { label: Photo description, name: imageAlt, widget: string, required: false }
+      - { label: Description, name: summary, widget: text, hint: "Two or three sentences about the session." }
+      - { label: Booking link (optional), name: bookingLink, widget: string, required: false, hint: "A payment or registration link. Leave blank and the Reserve button opens WhatsApp with the session name filled in." }
+
   - name: website
     label: Website
     description: "Changes go live about a minute after you click Publish. Leave a blank line between paragraphs."
@@ -145,8 +183,23 @@ collections:
           - { label: Form title, name: formTitle, widget: string }
           - { label: WhatsApp message the button pre-fills, name: whatsappMessage, widget: string }
 
+      - name: upcoming
+        label: "9. Upcoming sessions page text"
+        file: content/upcoming.json
+        fields:
+          - { label: Small heading above, name: eyebrow, widget: string }
+          - { label: Page heading, name: heading, widget: string }
+          - { label: Introduction, name: intro, widget: text }
+          - { label: Google description, name: metaDescription, widget: text }
+          - { label: Heading when no sessions are scheduled, name: emptyHeading, widget: string }
+          - { label: Text when no sessions are scheduled, name: emptyText, widget: text }
+          - { label: Home page preview heading, name: homeHeading, widget: string }
+          - { label: Home page preview text, name: homeIntro, widget: text }
+          - { label: Bottom banner heading, name: privateHeading, widget: string }
+          - { label: Bottom banner text, name: privateText, widget: text }
+
       - name: settings
-        label: "9. Contact details and SEO"
+        label: "10. Contact details and SEO"
         file: content/settings.json
         fields:
           - { label: Phone (as shown), name: phoneDisplay, widget: string }

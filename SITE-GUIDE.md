@@ -59,6 +59,14 @@ You can then cancel GoDaddy *hosting*. Keep the domain registration.
 
 Every change is kept in GitHub history, so you can undo anything.
 
+**To add an upcoming session:** go to **Upcoming sessions → New Session**. Fill in the title, date and time (India time), length, venue, price and photo, then click **Publish**.
+- It appears on `/upcoming/`. The next three sessions also show on the home page.
+- Once a session has finished, it disappears from the site by itself.
+- Set **Availability** to show "Few spots left", "Fully booked" (adds a waitlist button) or "Cancelled".
+- Untick **Show on website** to hide a session without deleting it.
+- **Reserve a spot** opens WhatsApp with the session name filled in. If you add a **Booking link** (for example, a payment link), the button opens that instead.
+- When no sessions are scheduled, the page shows a "New dates coming soon" message.
+
 **To download a photo:** click **Media** in the top bar, select the photo, then click **Download**.
 The same screen also lets you upload new photos and delete unused ones.
 Don't delete a photo that is still shown on the site.
