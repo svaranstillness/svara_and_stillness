@@ -77,8 +77,8 @@ export function renderEventCard(e, s, { compact = false } = {}) {
             </p>
             ${!compact && e.image ? img(e.image, e.imageAlt || "", 1200, 900, "event__photo") : ""}
             <div class="event__body">
-              ${status.label ? `<p class="event__status event__status--${e.status}">${esc(status.label)}</p>` : ""}
               <h3 class="event__title">${esc(e.title)}</h3>
+              ${status.label ? `<p class="event__status event__status--${e.status}">${esc(status.label)}</p>` : ""}
               <ul class="event__meta" role="list">
                 <li><span class="visually-hidden">When: </span><time datetime="${isoLocal(e.startDate)}">${compact ? `<span class="visually-hidden">${esc(d.long)}, </span>` : `${esc(d.long)}, `}</time>${esc(d.time)}</li>
                 ${compact ? (e.venue ? `<li>${esc(e.venue)}</li>` : "") : place ? `<li><span class="visually-hidden">Where: </span>${e.mapLink ? `<a href="${esc(e.mapLink)}" target="_blank" rel="noopener">${esc(place)}</a>` : esc(place)}</li>` : ""}
