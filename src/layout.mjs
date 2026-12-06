@@ -72,7 +72,7 @@ export function renderHead(s, { title, description, shareDescription = descripti
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
-  <link rel="stylesheet" href="/css/styles.css?v=8">
+  <link rel="stylesheet" href="/css/styles.css?v=9">
 ${extra}
 </head>`;
 }
@@ -146,7 +146,7 @@ export function renderFooter(s, home) {
     </div>
   </footer>
 
-  <script src="/js/main.js?v=8" defer></script>
+  <script src="/js/main.js?v=9" defer></script>
 </body>
 </html>
 `;

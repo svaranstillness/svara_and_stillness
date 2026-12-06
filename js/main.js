@@ -52,7 +52,7 @@
       toggle.focus();
     }
   });
-  window.matchMedia("(min-width: 881px)").addEventListener("change", function (e) {
+  window.matchMedia("(min-width: 1041px)").addEventListener("change", function (e) {
     if (e.matches) setMenu(false);
   });
 

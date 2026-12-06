@@ -224,6 +224,7 @@ a { color: inherit; }
 }
 .nav__list a {
   position: relative;
+  white-space: nowrap;
   font-size: 0.9375rem;
   letter-spacing: 0.02em;
   text-decoration: none;
@@ -266,7 +267,7 @@ a { color: inherit; }
 .nav__toggle[aria-expanded="true"] .nav__toggle-lines { top: 21px; transform: rotate(45deg); }
 .nav__toggle[aria-expanded="true"] .nav__toggle-lines::before { top: 0; transform: rotate(-90deg); }
 
-@media (max-width: 880px) {
+@media (max-width: 1040px) {
   .nav__toggle { display: block; }
   .nav__menu {
     position: fixed;
@@ -1103,9 +1104,10 @@ a { color: inherit; }
 }
 .upcoming-teaser__head p { margin-top: 16px; font-size: var(--step-1); color: var(--ink-soft); }
 
-.event-list--compact {
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 300px), 1fr));
-  gap: 20px;
+.event-list--compact { gap: 20px; }
+@media (min-width: 1200px) {
+  /* One equal column per session (the home page shows up to three), so there is never a lone card on a second row */
+  .event-list--compact { grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 }
 .event--compact,
 .event--compact:not(:has(.event__photo)) {
