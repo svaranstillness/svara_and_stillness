@@ -3,6 +3,8 @@
   "name": "svara-and-stillness",
   "main": "worker.js",
   "compatibility_date": "2026-11-01",
+  // Keep the GitHub login keys set in the dashboard when the code redeploys
+  "keep_vars": true,
   "assets": {
     "directory": "./dist",
     "binding": "ASSETS",

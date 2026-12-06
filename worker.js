@@ -8,8 +8,9 @@ const routes = { "/api/auth": auth, "/api/callback": callback };
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    if (url.hostname === "www.svaranstillness.com") {
-      url.hostname = "svaranstillness.com";
+    if (url.hostname === "www.svaranstillness.com" || url.protocol === "http:") {
+      url.hostname = url.hostname.replace(/^www\./, "");
+      url.protocol = "https:";
       return Response.redirect(url.toString(), 301);
     }
     const handler = routes[url.pathname];
