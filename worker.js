@@ -7,7 +7,12 @@ const routes = { "/api/auth": auth, "/api/callback": callback };
 
 export default {
   async fetch(request, env) {
-    const handler = routes[new URL(request.url).pathname];
+    const url = new URL(request.url);
+    if (url.hostname === "www.svaranstillness.com") {
+      url.hostname = "svaranstillness.com";
+      return Response.redirect(url.toString(), 301);
+    }
+    const handler = routes[url.pathname];
     if (handler && request.method === "GET") return handler({ request, env });
     return env.ASSETS.fetch(request);
   }
