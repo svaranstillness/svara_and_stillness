@@ -1,10 +1,10 @@
 // Step 1 of the admin login: send the admin to GitHub to sign in.
-// Needs GITHUB_CLIENT_ID set in Cloudflare Pages > Settings > Environment variables.
+// Needs GITHUB_CLIENT_ID set in Cloudflare > Settings > Variables and Secrets.
 
 export async function onRequestGet({ request, env }) {
   const url = new URL(request.url);
   if (!env.GITHUB_CLIENT_ID) {
-    return new Response("GITHUB_CLIENT_ID is not set in Cloudflare Pages.", { status: 500 });
+    return new Response("GITHUB_CLIENT_ID is not set in Cloudflare (Settings → Variables and Secrets).", { status: 500 });
   }
 
   const state = crypto.randomUUID();
