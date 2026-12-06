@@ -17,7 +17,7 @@ Each time the admin clicks **Publish**, the change is saved to GitHub, and Cloud
 ## One-time setup
 
 ### 1. Put the site on Cloudflare Pages
-1. Push this repo to GitHub (`shubh0614/svara_and_stillness`).
+1. Push this repo to GitHub (`svaranstillness/svara_and_stillness`).
 2. Sign up free at dash.cloudflare.com, then go to **Workers & Pages → Create → Pages → Connect to Git** and pick the repo.
 3. Build settings: **Framework preset** None, **Build command** `node build.mjs`, **Build output directory** `dist`.
 4. Deploy. The site goes live at `https://<project>.pages.dev`.

@@ -2,7 +2,7 @@
 
 backend:
   name: github
-  repo: shubh0614/svara_and_stillness
+  repo: svaranstillness/svara_and_stillness
   branch: main
   auth_endpoint: api/auth
   commit_messages:
