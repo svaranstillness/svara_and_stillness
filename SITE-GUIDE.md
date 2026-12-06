@@ -1,6 +1,6 @@
 # Svara and Stillness website guide
 
-The site is hosted on **Cloudflare Pages** (free, commercial use allowed). Text and photos are edited at **`/admin`**.
+The site is hosted on **Cloudflare Workers** (free, commercial use allowed). Text and photos are edited at **`/admin`**.
 Each time the admin clicks **Publish**, the change is saved to GitHub, and Cloudflare rebuilds the site in about a minute.
 
 ## How it fits together
@@ -11,40 +11,41 @@ Each time the admin clicks **Publish**, the change is saved to GitHub, and Cloud
 | `src/page.mjs` | The page layout. It turns the content into HTML. |
 | `build.mjs` | Builds the finished site into `dist/` (run `node build.mjs`). |
 | `admin/` | The admin panel (Decap CMS). `config.yml` lists the editable fields. |
-| `functions/api/` | The GitHub login for the admin panel (Cloudflare Pages Functions). |
+| `worker.js`, `wrangler.jsonc` | Cloudflare settings. They serve the site and route the admin login. |
+| `functions/api/` | The GitHub login for the admin panel. |
 | `images/uploads/` | Photos uploaded through the admin panel. |
 
 ## One-time setup
 
-### 1. Put the site on Cloudflare Pages
+### 1. Put the site on Cloudflare
 1. Push this repo to GitHub (`svaranstillness/svara_and_stillness`).
-2. Sign up free at dash.cloudflare.com, then go to **Workers & Pages → Create → Pages → Connect to Git** and pick the repo.
-3. Build settings: **Framework preset** None, **Build command** `node build.mjs`, **Build output directory** `dist`.
-4. Deploy. The site goes live at `https://<project>.pages.dev`.
+2. Sign up free at dash.cloudflare.com, then go to **Workers & Pages → Create → Import a repository** and pick the repo.
+3. Settings: **Build command** `node build.mjs`, **Deploy command** `npx wrangler deploy`. Leave everything else as it is.
+4. Deploy. The site goes live at `https://svara-and-stillness.<account>.workers.dev`.
 
 ### 2. Turn on the admin login
 1. On GitHub, go to **Settings → Developer settings → OAuth Apps → New OAuth App**.
    - Homepage URL: `https://svaranstillness.com`
    - Authorization callback URL: `https://svaranstillness.com/api/callback`
-     (Use the `pages.dev` address instead until the domain is connected. You can edit this later.)
+     (Use the `workers.dev` address instead until the domain is connected. You can edit this later.)
 2. Copy the **Client ID**, then generate a **Client secret**.
-3. In Cloudflare: open the Pages project, go to **Settings → Variables and Secrets**, and add these for Production:
+3. In Cloudflare: open the Worker, go to **Settings → Variables and Secrets**, and add both as type **Secret**:
    - `GITHUB_CLIENT_ID`: the client ID
-   - `GITHUB_CLIENT_SECRET`: the secret (choose **Encrypt**)
-4. Redeploy: **Deployments → … → Retry deployment**.
+   - `GITHUB_CLIENT_SECRET`: the secret
+4. Click **Deploy**. Secrets take effect straight away.
 
 ### 3. Give someone admin access
 They need a free GitHub account. In the GitHub repo, go to **Settings → Collaborators → Add people**.
 Only people with write access to the repo can save changes, even though anyone can see the login button.
 
 ### 4. Connect your own domain (svaranstillness.com)
-**Option A (recommended): move DNS to Cloudflare.** Keep the domain registered at GoDaddy.
+**Move DNS to Cloudflare.** Keep the domain registered at GoDaddy.
 1. In Cloudflare, go to **Add a domain**, enter `svaranstillness.com`, and choose the Free plan.
 2. Cloudflare shows two nameservers. In GoDaddy, go to **My Products → Domain → DNS → Nameservers → Change → "I'll use my own nameservers"** and paste them in.
-3. Once it's active (minutes to a few hours), open the Pages project, go to **Custom domains → Set up a domain**, and add `svaranstillness.com`. Do the same for `www.svaranstillness.com`.
+3. Once it's active (minutes to a few hours), open the Worker, go to **Settings → Domains & Routes → Add → Custom domain**, and add `svaranstillness.com`. Do the same for `www.svaranstillness.com`.
 4. HTTPS is set up automatically.
 
-**Option B: keep DNS at GoDaddy.** This only works for `www`. In GoDaddy DNS, add a CNAME record `www → <project>.pages.dev`, then add `www.svaranstillness.com` under the Pages project's Custom domains. The bare domain (without www) needs Option A.
+Custom domains on Workers need the domain's DNS on Cloudflare, so you must use these steps (moving DNS to Cloudflare).
 
 After the domain works, update the GitHub OAuth App callback URL to `https://svaranstillness.com/api/callback`.
 You can then cancel GoDaddy *hosting*. Keep the domain registration.

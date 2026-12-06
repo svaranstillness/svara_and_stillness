@@ -1,0 +1,10 @@
+// Cloudflare Workers settings: serve the built site from dist/ and send /api/* to worker.js.
+{
+  "name": "svara-and-stillness",
+  "main": "worker.js",
+  "compatibility_date": "2026-11-01",
+  "assets": {
+    "directory": "./dist",
+    "binding": "ASSETS"
+  }
+}
