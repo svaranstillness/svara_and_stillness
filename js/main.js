@@ -374,6 +374,55 @@
     link.remove();
   });
 
+  /* Floating contact button: shows after the top of the page, hides over the booking section */
+  var fab = document.querySelector("[data-fab]");
+  if (fab) {
+    var fabToggle = fab.querySelector("[data-fab-toggle]");
+    var bookSection = document.getElementById("book");
+    var bookVisible = false;
+
+    function setFab(open) {
+      fab.classList.toggle("is-open", open);
+      fabToggle.setAttribute("aria-expanded", String(open));
+    }
+    function updateFab() {
+      var show = window.scrollY > window.innerHeight * 0.5 && !bookVisible;
+      fab.classList.toggle("is-shown", show);
+      if (!show) setFab(false);
+    }
+
+    fabToggle.addEventListener("click", function () {
+      setFab(fabToggle.getAttribute("aria-expanded") !== "true");
+    });
+    fab.addEventListener("click", function (e) {
+      if (e.target.closest(".fab__item")) setFab(false);
+    });
+    document.addEventListener("click", function (e) {
+      if (!fab.contains(e.target)) setFab(false);
+    });
+    document.addEventListener("keydown", function (e) {
+      if (e.key === "Escape" && fab.classList.contains("is-open")) {
+        setFab(false);
+        fabToggle.focus();
+      }
+    });
+
+    if (bookSection && "IntersectionObserver" in window) {
+      new IntersectionObserver(function (entries) {
+        bookVisible = entries[0].isIntersecting;
+        updateFab();
+      }, { threshold: 0.15 }).observe(bookSection);
+    }
+    var fabTicking = false;
+    window.addEventListener("scroll", function () {
+      if (!fabTicking) {
+        requestAnimationFrame(function () { updateFab(); fabTicking = false; });
+        fabTicking = true;
+      }
+    }, { passive: true });
+    updateFab();
+  }
+
   /* Footer year */
   var year = document.querySelector("[data-year]");
   if (year) year.textContent = new Date().getFullYear();

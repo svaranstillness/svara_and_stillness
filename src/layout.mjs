@@ -72,7 +72,7 @@ export function renderHead(s, { title, description, shareDescription = descripti
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=EB+Garamond:ital,wght@0,400;0,500;1,400&family=Jost:wght@300;400;500&display=swap">
-  <link rel="stylesheet" href="/css/styles.css?v=9">
+  <link rel="stylesheet" href="/css/styles.css?v=10">
 ${extra}
 </head>`;
 }
@@ -113,6 +113,26 @@ export function renderHeader(home, current) {
   </header>`;
 }
 
+/* Floating contact button, so visitors can get in touch from anywhere on the page */
+function renderContactFab(s, home, tel) {
+  const item = (href, label, icon, external) =>
+    `<li><a class="fab__item" href="${esc(href)}"${external ? ' target="_blank" rel="noopener"' : ""}><span class="fab__icon">${icon}</span>${label}</a></li>`;
+  return `
+  <div class="fab" data-fab>
+    <ul class="fab__menu" id="fab-menu" role="list" data-fab-menu>
+      ${item(wa(s.whatsappNumber, "Hi, I'd like to know more about your sound healing sessions."), "WhatsApp", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3a9 9 0 0 0-7.8 13.5L3 21l4.6-1.2A9 9 0 1 0 12 3z"/><path d="M9 8.5c0 3.5 3 6.5 6.5 6.5l1-1.5-2-1-1 .8a4.5 4.5 0 0 1-2.3-2.3l.8-1-1-2L9.5 8"/></svg>', true)}
+      ${item(`tel:${tel}`, "Call us", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 4h3.5l1.5 4.5-2 1.5a11 11 0 0 0 6 6l1.5-2L20 15.5V19a1 1 0 0 1-1 1A16 16 0 0 1 4 5a1 1 0 0 1 1-1z"/></svg>')}
+      ${item(`mailto:${s.email}?subject=Session%20enquiry`, "Email", '<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="1.5"/><path d="M3.5 6l8.5 7 8.5-7"/></svg>')}
+      ${item(`${home}#book`, "Send an enquiry", '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h4L19 9l-4-4L4 16z"/><path d="M13.5 6.5l4 4"/></svg>')}
+    </ul>
+    <button class="fab__button" type="button" aria-expanded="false" aria-controls="fab-menu" data-fab-toggle>
+      <svg class="fab__open" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5.5A1.5 1.5 0 0 1 5.5 4h13A1.5 1.5 0 0 1 20 5.5v9a1.5 1.5 0 0 1-1.5 1.5H10l-4.5 4v-4h0A1.5 1.5 0 0 1 4 14.5z"/><path d="M8 9h8M8 12h5"/></svg>
+      <svg class="fab__close" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg>
+      <span class="visually-hidden">Contact us</span>
+    </button>
+  </div>`;
+}
+
 export function renderFooter(s, home) {
   const tel = "+" + s.whatsappNumber.replace(/\D/g, "");
   const instagram = `https://www.instagram.com/${s.instagramHandle}/`;
@@ -145,8 +165,9 @@ export function renderFooter(s, home) {
       <p>&copy; <span data-year>${new Date().getFullYear()}</span> Svara and Stillness</p>
     </div>
   </footer>
+${renderContactFab(s, home, tel)}
 
-  <script src="/js/main.js?v=9" defer></script>
+  <script src="/js/main.js?v=10" defer></script>
 </body>
 </html>
 `;
