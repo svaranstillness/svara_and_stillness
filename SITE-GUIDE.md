@@ -13,7 +13,7 @@ Each time the admin clicks **Publish**, the change is saved to GitHub, and Cloud
 | `admin/` | The admin panel (Decap CMS). `config.yml` lists the editable fields. |
 | `worker.js`, `wrangler.jsonc` | Cloudflare settings. They serve the site and route the admin login. |
 | `functions/api/` | The GitHub login for the admin panel. |
-| `images/uploads/` | Photos uploaded through the admin panel. |
+| `images/` | All site photos, including ones uploaded through the admin panel. |
 
 ## One-time setup
 
@@ -58,6 +58,10 @@ You can then cancel GoDaddy *hosting*. Keep the domain registration.
 5. Click **Publish → Publish now**. The live site updates in about a minute.
 
 Every change is kept in GitHub history, so you can undo anything.
+
+**To download a photo:** click **Media** in the top bar, select the photo, then click **Download**.
+The same screen also lets you upload new photos and delete unused ones.
+Don't delete a photo that is still shown on the site.
 
 ## Enquiry form
 Sign up free at web3forms.com with info@svaranstillness.com. Then paste the access key in the admin panel under **9. Contact details and SEO → Web3Forms access key**.

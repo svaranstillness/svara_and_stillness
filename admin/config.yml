@@ -17,8 +17,8 @@ site_url: https://svaranstillness.com
 display_url: https://svaranstillness.com
 logo_url: /favicon.svg
 
-media_folder: images/uploads
-public_folder: /images/uploads
+media_folder: images
+public_folder: /images
 
 collections:
   - name: website
