@@ -181,15 +181,40 @@
     });
   }
 
+  function ringBowl() {
+    strikeBowl();
+    emitRipples();
+    bowl.classList.add("has-played");
+    bowl.classList.remove("is-struck");
+    void bowl.offsetWidth;
+    bowl.classList.add("is-struck");
+  }
+
   if (bowl) {
-    bowl.addEventListener("click", function () {
-      strikeBowl();
-      emitRipples();
-      bowl.classList.add("has-played");
-      bowl.classList.remove("is-struck");
-      void bowl.offsetWidth;
-      bowl.classList.add("is-struck");
-    });
+    bowl.addEventListener("click", ringBowl);
+
+    /* Welcome tone. Browsers only allow sound after the visitor interacts with the page, so try
+       once the bowl has appeared, and if that is blocked, ring on their first tap, click or key press. */
+    var welcomed = false;
+    var firstInputs = ["pointerdown", "keydown", "touchstart"];
+    function welcome(e) {
+      if (welcomed) return;
+      if (e && e.target && e.target.closest && e.target.closest("[data-bowl]")) return; /* the bowl rings itself */
+      welcomed = true;
+      firstInputs.forEach(function (type) { window.removeEventListener(type, welcome, true); });
+      ringBowl();
+    }
+    firstInputs.forEach(function (type) { window.addEventListener(type, welcome, true); });
+    bowl.addEventListener("click", function () { welcomed = true; });
+
+    setTimeout(function () {
+      if (welcomed) return;
+      if (!audio) audio = setupAudio();
+      if (!audio) return;
+      audio.ctx.resume().then(function () {
+        if (audio.ctx.state === "running") welcome();
+      }).catch(function () {});
+    }, reduceMotion ? 300 : 2700); /* after the bowl's entrance animation */
   }
 
   /* Session steps: draw the wave when the section comes into view */
